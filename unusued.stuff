@@ -133,7 +133,11 @@ HEADER.astro
             </a>
           </li>
 
-
+          <li>
+            <a href="/about" class={activeNav === "about" ? "active" : ""}>
+              About
+            </a>
+          </li>
 
 index.astro
 
