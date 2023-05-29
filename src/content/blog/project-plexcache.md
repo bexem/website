@@ -19,7 +19,8 @@ This Python script reduces energy consumption by minimizing the need to spin up 
 The project contains two scripts: a setup script and a main script. The setup script prompts the user to specify the folders where the media is stored and fetches the mapped Plex media paths and will create the settings file, which can also be created/edited manually.
 The script should be compatible with other systems, especially Linux-based ones, although I have primarily tested it on Unraid with plex as docker container. Work has been done to improve Windows interoperability. While I cannot  support every case, it's worth checking the GitHub issues to see if your specific case has already been discussed. I will still try to help out, but please note that I make no promises in providing assistance for every scenario. It is highly advised to use the setup script.
 
-# The script can:
+# The script can
+
 - Fetch a specified number of episodes from the "onDeck" for the main user and other users;
 - Skip fetching onDeck media for specified users;
 - Fetch a specified number of episodes from the "watchlist" for the main user and other users;
