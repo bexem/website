@@ -10,7 +10,7 @@ tags:
   - Website
   - Astro
 description:
-  Website for the digital artist ObscureBeauty Art
+  The website showcases her artwork, provides easy access to important links, and is designed with simplicity and style in mind. The project is built using Astro, a static site builder.
 ---
 
 # ObscureBeautyArt's Digital Art and Hand-Craft Website
