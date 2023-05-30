@@ -3,7 +3,7 @@ import type { Site, SocialObjects } from "./types";
 export const SITE: Site = {
   website: "https://bexem.xyz/",
   author: "E. Bergamini",
-  desc: "My personal website",
+  desc: "bexem: where nursing meets technology. Stay informed about networking, programming, gaming, and multimedia. Join me on the journey from hobby to side hustle.",
   title: "bexem",
   ogImage: "astropaper-og.jpg",
   lightAndDarkMode: true,
