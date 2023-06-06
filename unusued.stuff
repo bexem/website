@@ -8,6 +8,7 @@
         </LinkButton> for more info.
       </p>
 
+frontmatter={data} (under the featured post)
 
 SOCIALS config.ts
   {

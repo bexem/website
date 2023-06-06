@@ -70,7 +70,6 @@ const socialCount = SOCIALS.filter(social => social.active).length;
               {featuredPosts.map(({ data }) => (
                 <Card
                   href={`/posts/${slugify(data)}`}
-                  frontmatter={data}
                   secHeading={false}
                 />
               ))}
