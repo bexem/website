@@ -1,0 +1,23 @@
+[
+    {
+      "title": "PlexCache",
+      "img": "/posts/images/plexcache.webp",
+      "desc": "Automate Plex media management: Efficiently transfer media from the On Deck/Watchlist to the cache, and seamlessly move watched media back to their respective locations.",
+      "url": "https://github.com/bexem/PlexCache",
+      "badge": ""
+    },
+    {
+      "title": "ObscureBeauty Art Website",
+      "img": "/posts/images/obscurebeautyart.webp",
+      "desc": "ObscureBeautyArt's Digital Art and Hand-Craft Website. The website showcases her artwork, provides easy access to important links, and is designed with simplicity and style in mind. The project is built using Astro, a static site builder.",
+      "url": "https://obscurebeauty.art"
+    },
+    {
+      "title": "Fetch Latest Files",
+      "img": "/posts/images/fetchlatestfiles.webp",
+      "desc": "A custom component for home assistant to fetch the latest file in a given directory.",
+      "url": "https://github.com/bexem/Fetch-Latest-File",
+      "badge": ""
+    }
+  ]
+  

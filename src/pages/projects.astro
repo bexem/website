@@ -1,0 +1,23 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Card from "../components/Card.astro";
+import projects from "./projects.json";
+import slugify from "@utils/slugify";
+---
+
+<BaseLayout title = "Projects" sideBarActiveItemID="projects">
+  <div>
+    <div class="text-3xl w-full font-bold mb-5">Projects Header</div>
+  </div>
+
+  {projects.slice(0, 4).map(project => (
+    <>
+      <Card
+        href={`/posts/${slugify(project.data)}`}
+        frontmatter={project.data}
+        secHeading={false}
+      />
+      <div class="divider my-0"></div>
+    </>
+  ))}
+</BaseLayout>

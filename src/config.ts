@@ -5,7 +5,7 @@ export const SITE: Site = {
   author: "E. Bergamini",
   desc: "bexem: where nursing meets technology. Stay informed about networking, programming, gaming, and multimedia. Join me on the journey from hobby to side hustle.",
   title: "bexem",
-  ogImage: "astropaper-og.jpg",
+  ogImage: "bexem-og.jpg",
   lightAndDarkMode: true,
   postPerPage: 3,
 };
