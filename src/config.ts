@@ -3,8 +3,8 @@ import type { Site, SocialObjects } from "./types";
 export const SITE: Site = {
   website: "https://bexem.xyz/",
   author: "E. Bergamini",
-  desc: "bexem: where nursing meets technology. Stay informed about networking, programming, gaming, and multimedia. Join me on the journey from hobby to side hustle.",
-  title: "bexem",
+  desc: "Experience the expertise of a dedicated emergency agency nurse fueled by a deep passion for technology. At bexem LTD, we provide comprehensive nursing shift cover services while also specializing in the creation of dynamic websites and efficient management of smart homes, home networks, and homelab setups. Trust us to deliver seamless healthcare support and cutting-edge tech solutions.",
+  title: "bexem LTD",
   ogImage: "bexem-og.jpg",
   lightAndDarkMode: true,
   postPerPage: 3,
