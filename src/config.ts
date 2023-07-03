@@ -4,7 +4,7 @@ export const SITE: Site = {
   website: "https://bexem.xyz/",
   author: "E. Bergamini",
   desc: "Experience the expertise of a dedicated emergency agency nurse fueled by a deep passion for technology. At bexem LTD, we provide comprehensive nursing shift cover services while also specializing in the creation of dynamic websites and efficient management of smart homes, home networks, and homelab setups. Trust us to deliver seamless healthcare support and cutting-edge tech solutions.",
-  title: "bexem LTD",
+  title: "bexem",
   ogImage: "bexem-og.jpg",
   lightAndDarkMode: true,
   postPerPage: 3,
@@ -13,7 +13,7 @@ export const SITE: Site = {
 export const LOCALE = ["en-EN"]; // set to [] to use the environment default
 
 export const LOGO_IMAGE = {
-  enable: false,
+  enable: true,
   svg: true,
   width: 216,
   height: 46,
