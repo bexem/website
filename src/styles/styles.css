@@ -1,0 +1,18 @@
+@keyframes scanline {
+    0% { transform: translateY(0); }
+    100% { transform: translateY(100%); }
+}
+.scanline { animation: scanline 10s linear infinite; }
+.crt-button {
+    background-color: #B8B4A4;
+    color: #333;
+    border: 2px solid #999;
+    box-shadow: inset 1px 1px 2px rgba(255,255,255,0.3), inset -1px -1px 2px rgba(0,0,0,0.3);
+    transition: all 0.1s;
+}
+.crt-button:hover { background-color: #C8C4B4; }
+.crt-button:active {
+    background-color: #A8A494;
+    box-shadow: inset -1px -1px 2px rgba(255,255,255,0.3), inset 1px 1px 2px rgba(0,0,0,0.3);
+}
+.crt-text { text-shadow: 0 0 2px #00FF00; }
