@@ -1,4 +1,5 @@
-<include src="templates/layout.html">
+<extends src="templates/layout.html">
+  <block name="content">
     <header>
         <p class="text-green-400">>_ LOADING PROJECTS...</p>
     </header>
@@ -14,6 +15,7 @@
             </li>
             <li>ObscureBeauty Art Website
                 <ul class="list-none ml-4 text-green-200">
+                    <li>> <a href="https://obscurebeauty.art" class="underline">obscurebeauty.art</a></li>
                     <li>> A website showcasing digital art and hand-crafted pieces.</li>
                     <li>> Built with Astro for a seamless browsing experience.</li>
                     <li>> Features artwork display and quick access to important links.</li>
@@ -25,4 +27,5 @@
         </ul>
         <p class="mt-2 text-green-300">>_ More projects coming soon...</p>
     </section>
-</include>
+  </block>
+</extends>

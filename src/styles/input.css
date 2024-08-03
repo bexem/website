@@ -1,3 +1,8 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+
 .crt-button {
     background-color: #B8B4A4;
     color: #333;

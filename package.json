@@ -4,10 +4,12 @@
     "description": "Personal portfolio website with CRT monitor theme",
     "main": "index.html",
     "scripts": {
-        "build": "posthtml src/*.html -o dist -c posthtml.config.js && cp src/styles/*.css dist/",
+        "build:css": "tailwindcss -i src/styles/input.css -o dist/styles/output.css --minify",
+        "build": "npm run build:css && posthtml src/*.html -o dist -c posthtml.config.js && cp -r src/templates dist/",
+        "watch:css": "tailwindcss -i src/styles/input.css -o dist/styles/output.css --watch",
         "watch": "posthtml src/*.html -o dist -w",
         "serve": "npx http-server dist",
-        "dev": "npm run build && npm run serve",
+        "dev": "npm run build && npm run watch:css & npm run serve",
         "clean": "rm -rf dist"
     },
     "keywords": [
@@ -21,6 +23,8 @@
         "http-server": "^14.1.1",
         "posthtml": "^0.16.6",
         "posthtml-cli": "^0.7.7",
-        "posthtml-include": "^2.0.1"
+        "posthtml-extend": "^0.6.5",
+        "posthtml-include": "^2.0.1",
+        "tailwindcss": "^3.4.7"
     }
 }
