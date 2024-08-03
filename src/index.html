@@ -1,35 +1,16 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <include src="templates/head.html"></include>
-</head>
-<body class="bg-gray-900 h-screen flex items-center justify-center">
-    <main class="relative w-[95%] h-[95%] max-w-5xl max-h-[800px] bg-[#D8D4C4] rounded-[50px] shadow-2xl overflow-hidden">
-        <div class="absolute inset-0 border-[40px] border-[#D8D4C4] rounded-[50px]"></div>
-        <div class="absolute inset-[40px] bg-black rounded-[30px]">
-            <section class="absolute inset-[10px] bg-[#001100] rounded-2xl overflow-hidden">
-                <div class="absolute inset-0 bg-gradient-to-b from-transparent via-black to-transparent opacity-5 scanline"></div>
-                <div class="absolute top-0 left-0 w-full h-full bg-gradient-to-br from-white to-transparent opacity-5"></div>
-                <article class="p-6 font-mono text-base md:text-lg lg:text-xl overflow-auto h-full leading-relaxed crt-text">
-                    <header>
-                        <p class="text-green-400">>_ WELCOME</p>
-                    </header>
-                    <section>
-                        <p class="mt-4 text-green-300 font-bold">>_ SYSTEM ONLINE</p>
-                        <p class="text-green-300">>_ Hello World! You've entered the digital portfolio of Emanuele.</p>
-                        <p class="mt-2 text-green-300">>_ Navigate through the system to discover:</p>
-                        <ul class="list-disc list-inside text-green-300 ml-4">
-                            <li>Who I am and what drives me</li>
-                            <li>Projects I've worked on</li>
-                            <li>How to get in touch</li>
-                        </ul>
-                        <p class="mt-2 text-green-300">>_ Have a nice day! :)</p>
-                    </section>
-                    <include src="templates/footer.html"></include>
-                </article>
-            </section>
-        </div>
-        <include src="templates/menu.html"></include>
-    </main>
-</body>
-</html>
+<include src="templates/layout.html">
+    <header>
+        <p class="text-green-400">>_ WELCOME</p>
+    </header>
+    <section>
+        <p class="mt-4 text-green-300 font-bold">>_ SYSTEM ONLINE</p>
+        <p class="text-green-300">>_ Hello World! You've entered the digital portfolio of Emanuele.</p>
+        <p class="mt-2 text-green-300">>_ Navigate through the system to discover:</p>
+        <ul class="list-disc list-inside text-green-300 ml-4">
+            <li>Who I am and what drives me</li>
+            <li>Projects I've worked on</li>
+            <li>How to get in touch</li>
+        </ul>
+        <p class="mt-2 text-green-300">>_ Have a nice day! :)</p>
+    </section>
+</include>
