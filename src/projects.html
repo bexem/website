@@ -1,11 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Projects - CRT Monitor</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="stylesheet" href="styles.css">
+    <include src="templates/head.html"></include>
 </head>
 <body class="bg-gray-900 h-screen flex items-center justify-center">
     <main class="relative w-[95%] h-[95%] max-w-5xl max-h-[800px] bg-[#D8D4C4] rounded-[50px] shadow-2xl overflow-hidden">
@@ -22,15 +18,26 @@
                         <p class="mt-4 text-green-300 font-bold">>_ My Projects:</p>
                         <ul class="list-disc list-inside text-green-300 ml-4">
                             <li>Personal Website (You're looking at it!)</li>
-                            <li>Home Network Setup</li>
-                            <li>Raspberry Pi Media Server</li>
-                            <li>Python Data Analysis Scripts</li>
+                            <li>PlexCache
+                                <ul class="list-none ml-4 text-green-200">
+                                    <li>> <a href="https://github.com/bexem/PlexCache" class="underline">GitHub Repository</a></li>
+                                    <li>> Automate Plex media management: Efficiently transfer media from the On Deck/Watchlist to the cache, and seamlessly move watched media back to their respective locations.</li>
+                                </ul>
+                            </li>
+                            <li>ObscureBeauty Art Website
+                                <ul class="list-none ml-4 text-green-200">
+                                    <li>> A website showcasing digital art and hand-crafted pieces.</li>
+                                    <li>> Built with Astro for a seamless browsing experience.</li>
+                                    <li>> Features artwork display and quick access to important links.</li>
+                                </ul>
+                            </li>
+                            <li>Home Network Setup using Ubiquiti</li>
+                            <li>Unraid w/ Media Server</li>
+                            <li>Home Assistant</li>
                         </ul>
                         <p class="mt-2 text-green-300">>_ More projects coming soon...</p>
                     </section>
-                    <footer>
-                        <p class="mt-4 text-green-400">>_ PROJECTS LOADED SUCCESSFULLY</p>
-                    </footer>
+                    <include src="templates/footer.html"></include>
                 </article>
             </section>
         </div>

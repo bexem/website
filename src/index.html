@@ -1,11 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Home - CRT Monitor</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="stylesheet" href="styles.css">
+    <include src="templates/head.html"></include>
 </head>
 <body class="bg-gray-900 h-screen flex items-center justify-center">
     <main class="relative w-[95%] h-[95%] max-w-5xl max-h-[800px] bg-[#D8D4C4] rounded-[50px] shadow-2xl overflow-hidden">
@@ -16,22 +12,20 @@
                 <div class="absolute top-0 left-0 w-full h-full bg-gradient-to-br from-white to-transparent opacity-5"></div>
                 <article class="p-6 font-mono text-base md:text-lg lg:text-xl overflow-auto h-full leading-relaxed crt-text">
                     <header>
-                        <p class="text-green-400">>_ WELCOME TO EMANUELE'S DIGITAL REALM</p>
+                        <p class="text-green-400">>_ WELCOME</p>
                     </header>
                     <section>
                         <p class="mt-4 text-green-300 font-bold">>_ SYSTEM ONLINE</p>
-                        <p class="text-green-300">>_ Greetings, visitor! You've entered the digital portfolio of Emanuele.</p>
+                        <p class="text-green-300">>_ Hello World! You've entered the digital portfolio of Emanuele.</p>
                         <p class="mt-2 text-green-300">>_ Navigate through the system to discover:</p>
                         <ul class="list-disc list-inside text-green-300 ml-4">
                             <li>Who I am and what drives me</li>
                             <li>Projects I've worked on</li>
                             <li>How to get in touch</li>
                         </ul>
-                        <p class="mt-2 text-green-300">>_ Feel free to explore and enjoy your stay in this retro-futuristic interface!</p>
+                        <p class="mt-2 text-green-300">>_ Have a nice day! :)</p>
                     </section>
-                    <footer>
-                        <p class="mt-4 text-green-400">>_ READY FOR INPUT...</p>
-                    </footer>
+                    <include src="templates/footer.html"></include>
                 </article>
             </section>
         </div>
