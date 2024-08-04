@@ -5,11 +5,12 @@
     "main": "index.html",
     "scripts": {
         "build:css": "tailwindcss -i src/styles/input.css -o dist/styles/output.css --minify",
-        "build": "npm run build:css && posthtml src/*.html -o dist -c posthtml.config.js && cp -r src/templates dist/",
+        "build:html": "posthtml src/*.html -o dist -c posthtml.config.js",
+        "build": "npm run build:css && npm run build:html && cp -r src/templates dist/",
         "watch:css": "tailwindcss -i src/styles/input.css -o dist/styles/output.css --watch",
-        "watch": "posthtml src/*.html -o dist -w",
+        "watch:html": "posthtml src/*.html -o dist -w",
         "serve": "npx http-server dist",
-        "dev": "npm run build && npm run watch:css & npm run serve",
+        "dev": "npm run build && concurrently \"npm run watch:css\" \"npm run watch:html\" \"npm run serve\"",
         "clean": "rm -rf dist"
     },
     "keywords": [
