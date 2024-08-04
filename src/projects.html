@@ -4,28 +4,37 @@
         <p class="crt-header">>_ LOADING PROJECTS...</p>
     </header>
     <section>
-        <p class="mt-4 crt-text font-bold">>_ My Projects:</p>
+        <p class="crt-text">>_ ACCESSING PROJECT REPOSITORY...</p>
+        <p class="crt-text">>_ FETCHING PROJECT METADATA...</p>
+        <p class="crt-text">>_ COMPILING PROJECT LIST...</p>
+        <br>
+        <p class="crt-text">>_ bexem-pkg list --installed</p>
         <ul class="crt-text crt-list">
-            <li>Personal Website (You're looking at it!)</li>
-            <li>PlexCache
-                <ul class="list-none ml-4 text-green-200">
-                    <li>> <a href="https://github.com/bexem/PlexCache" class="crt-link">GitHub Repository</a></li>
-                    <li>> Automate Plex media management: Efficiently transfer media from the On Deck/Watchlist to the cache, and seamlessly move watched media back to their respective locations.</li>
-                </ul>
+            <li>personal-website v2.0.1 [active]
+                <p class="ml-4 text-green-200">Description: You're looking at it!</p>
             </li>
-            <li>ObscureBeauty Art Website
-                <ul class="list-none ml-4 text-green-200">
-                    <li>> <a href="https://obscurebeauty.art" class="crt-link">obscurebeauty.art</a></li>
-                    <li>> A website showcasing digital art and hand-crafted pieces.</li>
-                    <li>> Built with Astro for a seamless browsing experience.</li>
-                    <li>> Features artwork display and quick access to important links.</li>
-                </ul>
+            <li>plex-cache
+                <p class="ml-4 text-green-200">Description: Automate Plex media management</p>
+                <p class="ml-4 text-green-200">Source: <a href="https://github.com/bexem/PlexCache" class="crt-link">github.com/bexem/PlexCache</a></p>
             </li>
-            <li>Home Network Setup using Ubiquiti</li>
-            <li>Unraid w/ Media Server</li>
-            <li>Home Assistant</li>
+            <li>obscurebeautyart
+                <p class="ml-4 text-green-200">Description: Digital art showcase website</p>
+                <p class="ml-4 text-green-200">URL: <a href="https://obscurebeauty.art" class="crt-link">obscurebeauty.art</a></p>
+                <p class="ml-4 text-green-200">Framework: Astro</p>
+            </li>
+            <li>home-network
+                <p class="ml-4 text-green-200">Description: Ubiquiti-based home network setup</p>
+            </li>
+            <li>unraid-media-server
+                <p class="ml-4 text-green-200">Description: Unraid with media server configuration</p>
+            </li>
+            <li>home-assistant
+                <p class="ml-4 text-green-200">Description: Smart home automation system</p>
+            </li>
         </ul>
-        <p class="mt-2 crt-text">>_ More projects coming soon...</p>
+        <br>
+        <p class="mt-2 crt-text">>_ bexem-pkg update-repo</p>
+        <p class="mt-2 crt-text">>_ New projects will available for installation. Run 'bexem-pkg update' to refresh the list.</p>
     </section>
   </block>
 </extends>
