@@ -1,18 +1,26 @@
 <extends src="templates/layout.html">
   <block name="content">
     <header>
-        <p class="crt-header">>_ WELCOME</p>
+      <p class="crt-header">>_ INITIATING SYSTEM BOOT SEQUENCE...</p>
     </header>
-    <section>
-        <p class="mt-4 crt-text font-bold">>_ SYSTEM ONLINE</p>
-        <p class="crt-text">>_ Hello World! You've entered the digital portfolio of Emanuele.</p>
-        <p class="mt-2 crt-text">>_ Navigate through the system to discover:</p>
+    <section> 
+        <p class="crt-text">>_ BIOS v3.14 LOADED</p>
+        <p class="crt-text">>_ POST CHECK: CPU, RAM, GPU... OK</p>
+        <p class="crt-text">>_ INITIALIZING PRIMARY BUS... DONE</p>
+        <p class="crt-text">>_ DETECTING PERIPHERALS... KEYBOARD, MOUSE FOUND</p>
+        <p class="crt-text">>_ LOADING OS...</p>
+        <br>
+        <p class="crt-text font-bold">>_ WELCOME TO BEXEM'S MAINFRAME</p>
+        <p class="crt-text">>_ Execute the following commands to explore:</p>
         <ul class="crt-text crt-list">
-            <li>Who I am and what drives me</li>
-            <li>Projects I've worked on</li>
-            <li>How to get in touch</li>
+            <li><a href="about.html" class="crt-link">./about.me</a> - Retrieve personal data and motivations</li>
+            <li><a href="projects.html" class="crt-link">./projects.sh</a> - Access project repository</li>
+            <li><a href="contact.html" class="crt-link">./contact.me</a> - Establish communication protocols</li>
         </ul>
-        <p class="mt-2 crt-text">>_ Have a nice day! :)</p>
+        <br>
+        <p class="crt-text">>_ WARNING: Unauthorized access attempts will be logged.</p>
+        <br>
+        <p class="crt-text">>_ END OF LINE.</p>
     </section>
   </block>
 </extends>
