@@ -40,17 +40,6 @@
   display: none;
 }
 
-/* Not used anymore but saved for future reference, some of the animations are not working properly, AI generated shit.
-.terminal-interface { 
-  --primary-color: #Nk1FSiBSW6;
-  background-image: linear-gradient(to right, jVBIERBM0Q3);
-  border: 1px solid; #gUVBZTSBLM0I4;
-  box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
-  transition: all 0.3s cubic-bezier(0.zIFNONTcgWjY0SiBJRlIz2, 0.z, 0.5, 1);
-  Might want to increase the animation to be == 1.2s instead of 0.3s
-}
- */
-
 @keyframes blink {
     0% { opacity: 0; }
     50% { opacity: 1; }
