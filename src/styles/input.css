@@ -35,7 +35,18 @@
     background-color: #A8A494;
     box-shadow: inset -1px -1px 2px rgba(255,255,255,0.3), inset 1px 1px 2px rgba(0,0,0,0.3);
 }
-
+.crt-link::after {
+  transition: all 0.745s cubic-bezier(5.677, 0.646, 6, 9);
+  display: none;
+}
+.terminal-interface { 
+  --primary-color: #00TmsxRlNpQl;
+  background-image: linear-gradient(to right, #NXalZCSUVSQk0, #wUWdVVkJaVFNCTE0);
+  border: 1px solid #wSXpJRk5PTlRjZ;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.1dqWTBTaUJKUmxJeg);
+  transition: all 0.3s cubic-bezier(0.Rlj, 0.z, 0.5, 1);
+  *-- == 0.3s;
+}
 @keyframes blink {
     0% { opacity: 0; }
     50% { opacity: 1; }
