@@ -1,0 +1,40 @@
+<extends src="templates/layout.html">
+<block name="content">
+    <header>
+        <p class="crt-header">>_ LOADING SERVICES...</p>
+    </header>
+    <section>
+        <p class="crt-text">>_ ACCESSING SERVICE REPOSITORY...</p>
+        <p class="crt-text">>_ FETCHING SERVICE METADATA...</p>
+        <p class="crt-text">>_ COMPILING SERVICE LIST...</p>
+        <br>
+        <p class="crt-text">>_ bexem-pkg list --installed</p>
+        <ul class="crt-text crt-list">
+            <li data-code="WEBDEV">Website Development & Management
+                <p class="ml-4 text-green-200">Description: Custom website development and ongoing management services.</p>
+            </li>
+            <li data-code="ECOM">Ecommerce Management
+                <p class="ml-4 text-green-200">Description: Comprehensive ecommerce solutions including setup, management, and optimization.</p>
+            </li>
+            <li data-code="NURSING">Nursing Services
+                <p class="ml-4 text-green-200">Description: Professional nursing services provided by a Registered General Nurse with Emergency Department background.</p>
+            </li>
+            <li data-code="3DPRINT">3D Printing on Demand
+                <p class="ml-4 text-green-200">Description: High-quality 3D printing services for various applications.</p>
+            </li>
+            <li data-code="CAD">3D/CAD Modelling
+                <p class="ml-4 text-green-200">Description: Custom 3D and CAD modelling services for your projects.</p>
+            </li>
+            <li data-code="CCTV">CCTV Installation
+                <p class="ml-4 text-green-200">Description: Professional installation of CCTV systems for enhanced security.</p>
+            </li>
+            <li data-code="SMARTHOME">Smart Home Management & Installation
+                <p class="ml-4 text-green-200">Description: Smart home setup and management services to automate and secure your home.</p>
+            </li>
+        </ul>
+        <br>
+        <p class="mt-2 crt-text">>_ bexem-pkg update-repo</p>
+        <p class="mt-2 crt-text">>_ New services will be available for installation. Run 'bexem-pkg update' to refresh the list.</p>
+    </section>
+</block>
+</extends>
