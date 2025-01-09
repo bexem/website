@@ -8,11 +8,15 @@
     text-shadow: 0 0 2px #00FF00;
   }
   
-    .crt-header {
+  .crt-header {
     @apply text-green-400 mt-4 mb-4 font-bold;
     text-shadow: 0 0 2px #00FF00;
-    }
+  }
 
+  .crt-highlight {
+    @apply text-yellow-300;
+    text-shadow: 0 0 2px #FFFF00;
+  }
   
   .crt-list {
     @apply list-disc list-inside ml-4;
@@ -20,6 +24,17 @@
   
   .crt-link {
     @apply underline hover:text-green-400;
+  }
+
+  .crt-background {
+    background-color: #001100;
+    border: 1px solid #00FF00;
+    padding: 10px;
+  }
+
+  .crt-footer {
+    @apply text-blue-300;
+    text-shadow: 0 0 2px #0000FF;
   }
 }
 
@@ -45,4 +60,3 @@
   .blink-cursor {
     animation: blink 1s step-end infinite;
   }
-  
