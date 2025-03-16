@@ -21,11 +21,21 @@ async function generateImages() {
     const sourceIcon = path.join(SOURCE_DIR, 'favicon.png');
     const sourceSocial = path.join(SOURCE_DIR, 'social-share.png');
 
-    // Generate favicon sizes
+    // Generate favicon sizes including Android Chrome icons
     const sizes = [16, 32, 180, 192, 512];
     
     for (const size of sizes) {
-        const filename = size === 180 ? 'apple-touch-icon.png' : `favicon-${size}x${size}.png`;
+        let filename;
+        if (size === 180) {
+            filename = 'apple-touch-icon.png';
+        } else if (size === 192) {
+            filename = 'android-chrome-192x192.png';
+        } else if (size === 512) {
+            filename = 'android-chrome-512x512.png';
+        } else {
+            filename = `favicon-${size}x${size}.png`;
+        }
+        
         await sharp(sourceIcon)
             .resize(size, size)
             .toFile(path.join(OUTPUT_DIR, filename));
@@ -38,6 +48,12 @@ async function generateImages() {
             position: 'center'
         })
         .toFile(path.join(OUTPUT_DIR, 'social-share.png'));
+
+    // Copy site.webmanifest to dist
+    await fs.copyFile(
+        path.join(PUBLIC_DIR, 'site.webmanifest'),
+        path.join(OUTPUT_DIR, '..', 'site.webmanifest')
+    );
 }
 
 async function main() {
