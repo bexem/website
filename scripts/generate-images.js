@@ -49,18 +49,13 @@ async function generateImages() {
         })
         .toFile(path.join(OUTPUT_DIR, 'social-share.png'));
 
-    // Copy site.webmanifest to dist
-    await fs.copyFile(
-        path.join(PUBLIC_DIR, 'site.webmanifest'),
-        path.join(OUTPUT_DIR, '..', 'site.webmanifest')
-    );
 }
 
 async function main() {
     try {
         await ensureDirectoryExists(PUBLIC_DIR);
         await generateImages();
-        console.log('✅ Images generated and manifest created successfully!');
+        console.log('✅ Images generated successfully!');
     } catch (error) {
         console.error('❌ Error:', error);
         process.exit(1);
