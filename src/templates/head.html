@@ -1,4 +1,36 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>bexem</title>
+
+<!-- SEO Meta Tags -->
+<title>{{ site.titleShort }}</title>
+<meta name="description" content="{{ site.longDescription }}">
+<meta name="keywords" content="{{ site.keywords }}">
+<meta name="author" content="{{ site.author }}">
+
+<!-- Open Graph / Facebook -->
+<meta property="og:type" content="website">
+<meta property="og:url" content="{{ site.url }}">
+<meta property="og:title" content="{{ site.titleShort }}">
+<meta property="og:description" content="{{ site.description }}">
+<meta property="og:image" content="{{ site.url }}{{ images.social }}">
+
+<!-- Twitter -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:url" content="{{ site.url }}">
+<meta name="twitter:title" content="{{ site.name }}">
+<meta name="twitter:description" content="{{ site.description }}">
+<meta name="twitter:image" content="{{ site.url }}{{ images.social }}">
+
+<!-- Favicon and Apple Touch Icons -->
+<link rel="apple-touch-icon" sizes="180x180" href="{{ images.favicon }}">
+<link rel="icon" type="image/png" sizes="32x32" href="{{ images.favicon }}">
+<link rel="icon" type="image/png" sizes="16x16" href="{{ images.favicon }}">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="mask-icon" href="/images/safari-pinned-tab.svg" color="{{ site.accentColor }}">
+<meta name="msapplication-TileColor" content="{{ site.themeColor }}">
+<meta name="theme-color" content="{{ site.themeColor }}">
+
+<!-- Canonical URL -->
+<link rel="canonical" href="{{ site.url }}">
+
 <link rel="stylesheet" href="styles/output.css">

@@ -1,0 +1,18 @@
+{
+  "site": {
+    "name": "Bexem Ltd",
+    "titleShort": "bexem LTD",
+    "domain": "bexem.xyz",
+    "url": "https://bexem.xyz",
+    "description": "Professional technology solutions combining healthcare precision with technical innovation.",
+    "longDescription": "bexem LTD combines healthcare precision with technical innovation, offering web development, smart home automation, 3D printing, and professional nursing services.",
+    "keywords": "web development, smart home automation, 3D printing, nursing services, technology solutions",
+    "author": "Emanuele Bergamini",
+    "themeColor": "#001100",
+    "accentColor": "#00FF00"
+  },
+  "images": {
+    "favicon": "/images/favicon.png",
+    "social": "/images/social-share.png"
+  }
+}
