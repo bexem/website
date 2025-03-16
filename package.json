@@ -1,5 +1,5 @@
 {
-    "name": "website_2",
+    "name": "bexem",
     "version": "1.0.0",
     "description": "Personal portfolio website with CRT monitor theme",
     "main": "index.html",
@@ -7,7 +7,7 @@
         "build:css": "tailwindcss -i src/styles/input.css -o dist/styles/output.css --minify",
         "build:html": "posthtml src/*.html -o dist -c posthtml.config.js",
         "generate-images": "node scripts/generate-images.js",
-        "build": "npm run generate-images && npm run build:css && npm run build:html && cp -r src/templates dist/ && cp public/* dist/",
+        "build": "mkdir -p public dist && npm run generate-images && npm run build:css && npm run build:html && cp -r src/templates dist/ && [ -d public ] && [ \"$(ls -A public)\" ] && cp -r public/* dist/ || true",
         "watch:css": "tailwindcss -i src/styles/input.css -o dist/styles/output.css --watch",
         "watch:html": "posthtml src/*.html -o dist -w",
         "serve": "npx http-server dist",
