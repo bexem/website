@@ -80,7 +80,10 @@ matching section. Do not add a `/*` catch-all: it turns every miss into a soft
 200 and the custom `404.html` stops being served.
 
 Asset filenames are not content-hashed, so `_headers` uses short TTLs with
-`must-revalidate` rather than `immutable`.
+`must-revalidate` rather than `immutable`. JS and CSS get 60 seconds: they are
+inlined with the HTML's behaviour, and a ten-minute cache meant a visitor could
+get new markup with old script straight after a deploy, which reads as a broken
+control.
 
 ## What the tests cover
 
