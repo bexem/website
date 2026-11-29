@@ -107,6 +107,18 @@ inlined with the HTML's behaviour, and a ten-minute cache meant a visitor could
 get new markup with old script straight after a deploy, which reads as a broken
 control.
 
+## Easter eggs
+
+`help` lists the useful commands and one hint. These are the rest, all in
+`src/js/terminal.js`:
+
+`sudo <anything>` · `sudo make me a sandwich` · `42` · `el psy kongroo` ·
+`hcf` (halts the screen, like the instruction and the show) · `xyzzy` ·
+`rm -rf /` · `ping` · `uptime` · `cat`
+
+The 404 says don't panic. The library these come from is 1,000+ films, 145
+shows and 92 series on the server, so there is no shortage of material.
+
 ## What the tests cover
 
 `npm test` runs 30 checks: every local link and asset resolves, no template

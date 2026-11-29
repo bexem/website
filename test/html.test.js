@@ -107,6 +107,22 @@ test("the copyright year is generated, not typed", () => {
     assert.ok(!/©\s*\d{4}/.test(source), "src/index.html hardcodes a year again");
 });
 
+test("the easter eggs stay wired", () => {
+    for (const [what, needle] of [
+        ["sudo rejection", "sudoers file"],
+        ["halt and catch fire", "halt and catch fire"],
+        ["steins gate", "el psy kongroo"],
+        ["the answer", "the answer to life"],
+        ["xyzzy", "nothing happens"],
+        ["a cat", "one cat"]
+    ]) {
+        assert.ok(srcTerminal.includes(needle), `${what} is missing from terminal.js`);
+    }
+
+    const notFound = read(path.join(DIST, "404.html"));
+    assert.ok(/Don't panic/.test(notFound), "the 404 lost its towel");
+});
+
 test("the markdown-ish filler never comes back", () => {
     assert.ok(!index.includes("crt-"), "old crt- class names are still referenced");
     assert.ok(!index.includes("Currently accepting new clients"));

@@ -33,7 +33,8 @@
         "whoami ....... one line",
         "email ........ the address",
         "ls ........... section list",
-        "clear ........ empty the output"
+        "clear ........ empty the output",
+        "(a few commands are undocumented)"
     ];
 
     function reduceMotion() {
@@ -126,7 +127,7 @@
         }
 
         if (command === "whoami") {
-            write("emanuele bergamini — registered general nurse, blackburn");
+            write("emanuele bergamini. registered general nurse, england.");
             return;
         }
 
@@ -140,7 +141,66 @@
             return;
         }
 
-        write("command not found: " + command + " — try help");
+        if (command === "42") {
+            write("the answer to life, the universe, and everything.");
+            write("hence the monitor model.");
+            return;
+        }
+
+        if (command === "el psy kongroo" || command === "el psy congroo") {
+            write("el psy kongroo.");
+            write("world line unchanged. divergence 1.048596.");
+            return;
+        }
+
+        if (command === "hcf" || command === "halt" || command === "halt and catch fire") {
+            write("halt and catch fire.");
+            setPower(false);
+            return;
+        }
+
+        if (command === "xyzzy") {
+            write("nothing happens.");
+            return;
+        }
+
+        if (command.indexOf("sudo") === 0) {
+            if (command.indexOf("make me a sandwich") !== -1) {
+                write("ok.");
+                return;
+            }
+            write("emanuele is not in the sudoers file. this incident has been reported.");
+            return;
+        }
+
+        if (command.indexOf("rm -rf") === 0) {
+            write("nice try. the only thing here that gets cleared is this output.");
+            return;
+        }
+
+        if (command === "uptime") {
+            write(" 02:42:00 up 42 days,  1:00,  1 user,  load average: 0.00, 0.00, 0.42");
+            return;
+        }
+
+        if (command === "ping" || command.indexOf("ping ") === 0) {
+            var host = command.replace(/^ping\s*/, "") || "bexem.xyz";
+            write("PING " + host + " (192.0.2.42): 56 data bytes");
+            write("64 bytes from 192.0.2.42: icmp_seq=0 ttl=42 time=42.0 ms");
+            write("64 bytes from 192.0.2.42: icmp_seq=1 ttl=42 time=42.0 ms");
+            write("--- " + host + " ping statistics ---");
+            write("2 packets transmitted, 2 received, 0.0% packet loss");
+            return;
+        }
+
+        if (command === "cat") {
+            write("    /\\_/\\");
+            write("   ( o.o )   one cat");
+            write("    > ^ <");
+            return;
+        }
+
+        write("command not found: " + command + ". try help.");
     }
 
     form.addEventListener("submit", function (event) {
