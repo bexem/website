@@ -1,6 +1,7 @@
 {
     "name": "{{ site.name }}",
-    "short_name": "{{ site.titleShort }}",
+    "short_name": "{{ site.name }}",
+    "id": "/",
     "icons": [
         {
             "src": "/images/android-chrome-192x192.png",
