@@ -88,6 +88,17 @@ test("nothing in the markup needs an inline script or style", () => {
     assert.deepStrictEqual(problems, []);
 });
 
+test("the power control is a real button, with a fallback that works without a script", () => {
+    assert.match(
+        index,
+        /<button[^>]*data-power[^>]*aria-pressed="true"[^>]*aria-label="Turn the screen off"/,
+        "the power control is not an accessible button"
+    );
+    assert.match(index, /power-static/, "there is no LED fallback for the no-script case");
+    assert.match(srcTerminal, /screen-off/, "the script never toggles the screen");
+    assert.match(srcTerminal, /\[data-power\]/, "the script does not bind the power button");
+});
+
 test("the markdown-ish filler never comes back", () => {
     assert.ok(!index.includes("crt-"), "old crt- class names are still referenced");
     assert.ok(!index.includes("Currently accepting new clients"));
