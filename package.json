@@ -29,13 +29,14 @@
     },
     "devDependencies": {
         "@fontsource/ibm-plex-mono": "^5.3.0",
-        "concurrently": "^8.2.2",
+        "@tailwindcss/cli": "^4.3.5",
+        "concurrently": "^10.0.7",
         "http-server": "^14.1.1",
         "posthtml": "^0.16.6",
         "posthtml-cli": "^0.7.7",
         "posthtml-extend": "^0.6.5",
         "posthtml-include": "^2.0.1",
-        "sharp": "^0.35.5",
-        "tailwindcss": "^3.4.7"
+        "sharp": "^0.35.6",
+        "tailwindcss": "^4.3.5"
     }
 }
