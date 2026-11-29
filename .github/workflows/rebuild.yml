@@ -1,0 +1,35 @@
+name: Rebuild
+
+# The copyright year is read from the build clock, so it is correct on every
+# deploy. This workflow exists to guarantee a deploy happens when nothing else
+# does, and it runs monthly rather than yearly on purpose: GitHub disables
+# scheduled workflows in repositories with no activity for 60 days, which is
+# exactly the state this repo would be in after a quiet year.
+#
+# An empty commit is all Cloudflare needs: a push to main starts a build.
+
+on:
+  schedule:
+    - cron: "0 5 1 * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: rebuild
+  cancel-in-progress: false
+
+jobs:
+  rebuild:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out
+        uses: actions/checkout@v4
+
+      - name: Trigger a production build
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit --allow-empty -m "chore: monthly rebuild ($(date -u +%Y-%m))"
+          git push
