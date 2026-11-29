@@ -1,7 +1,7 @@
 /*
- * copy-static.js — files posthtml must not touch.
- * posthtml parses everything it is given as HTML, which silently empties XML
- * (verified on sitemap.xml), so the machine-readable files are written here.
+ * copy-static.js — everything that is not HTML.
+ * The HTML build handles pages; fonts, Cloudflare config, robots and the
+ * sitemap are copied or generated here so each script does one job.
  */
 const fs = require("fs").promises;
 const path = require("path");
