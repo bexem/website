@@ -112,8 +112,10 @@
     display: none;
   }
 
+  /* 80 columns, because that is what the hardware was. Left aligned inside it:
+     a character cell cannot justify, and monospace makes ragged word gaps. */
   .measure {
-    @apply max-w-[84ch];
+    @apply max-w-[80ch];
   }
 
   /* ---------- type ---------- */
@@ -235,7 +237,8 @@
   }
 
   .listing h3 {
-    @apply m-0 text-base font-semibold;
+    @apply m-0 font-semibold;
+    font-size: inherit;
     color: theme("colors.crt.bright");
   }
 
@@ -245,7 +248,8 @@
     opacity: 0.8;
   }
 
-  /* the glass is wide enough now to carry larger headings */
+  /* the glass is wide enough now to carry larger headings; the type size lives
+     on .measure so the 80ch width resolves against the size the text is set in */
   @media (min-width: 1024px) {
     .h1 {
       font-size: 2rem;
@@ -255,8 +259,7 @@
       font-size: 1.5rem;
     }
 
-    .body,
-    .listing h3 {
+    .measure {
       font-size: 1.0625rem;
     }
   }
