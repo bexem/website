@@ -3,21 +3,31 @@ const posthtmlExtend = require('posthtml-extend');
 const posthtmlInclude = require('posthtml-include');
 const config = require('./src/config.json');
 
-// First, create the JSON processor plugin
-const posthtmlJson = (options = {}) => tree => {
-    return new Promise((resolve) => {
-        tree.match({ tag: false, content: true }, node => {
-            let content = node.content;
-            if (typeof content === 'string') {
-                content = content.replace(/\{\{\s*([^}]+)\s*\}\}/g, (match, path) => {
-                    return path.split('.').reduce((obj, key) => obj?.[key], config);
-                });
-                node.content = content;
-            }
-            return node;
-        });
-        resolve(tree);
+// PostHTML stores text nodes as plain strings, so the matcher has to be a
+// RegExp: compare() rejects any object expression against a string node.
+// Attribute values are not nodes, so they need the walk pass below.
+const interpolate = str =>
+    str.replace(/\{\{\s*([^}]+?)\s*\}\}/g, (match, key) => {
+        const value = key.split('.').reduce((obj, part) => obj?.[part], config);
+        return value === undefined ? match : value;
     });
+
+const posthtmlJson = () => tree => {
+    tree.match(/\{\{([^}]+)\}\}/, content => interpolate(content));
+
+    tree.walk(node => {
+        if (node && typeof node === 'object' && node.attrs) {
+            for (const name of Object.keys(node.attrs)) {
+                const value = node.attrs[name];
+                if (typeof value === 'string' && value.includes('{{')) {
+                    node.attrs[name] = interpolate(value);
+                }
+            }
+        }
+        return node;
+    });
+
+    return tree;
 };
 
 module.exports = {

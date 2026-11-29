@@ -8,7 +8,7 @@
         "build:html": "posthtml src/*.html -o dist -c posthtml.config.js",
         "build:webmanifest": "posthtml src/site.webmanifest -o dist -c posthtml.config.js",
         "generate-images": "node scripts/generate-images.js",
-        "build": "mkdir -p public dist && npm run generate-images && npm run build:css && npm run build:html && npm run build:webmanifest && cp -r src/templates dist/ && [ -d public ] && [ \"$(ls -A public)\" ] && cp -r public/* dist/ || true",
+        "build": "npm run generate-images && npm run build:css && npm run build:html && npm run build:webmanifest",
         "watch:css": "tailwindcss -i src/styles/input.css -o dist/styles/output.css --watch",
         "watch:html": "posthtml src/*.html -o dist -w",
         "serve": "npx http-server dist",
@@ -23,6 +23,7 @@
     "author": "Emanuele",
     "license": "MIT",
     "devDependencies": {
+        "concurrently": "^8.2.2",
         "http-server": "^14.1.1",
         "posthtml": "^0.16.6",
         "posthtml-cli": "^0.7.7",

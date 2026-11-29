@@ -4,7 +4,6 @@ const fs = require('fs').promises;
 
 const SOURCE_DIR = path.join(__dirname, '../src/images');
 const OUTPUT_DIR = path.join(__dirname, '../dist/images');
-const PUBLIC_DIR = path.join(__dirname, '../public');
 
 async function ensureDirectoryExists(dir) {
     try {
@@ -53,7 +52,6 @@ async function generateImages() {
 
 async function main() {
     try {
-        await ensureDirectoryExists(PUBLIC_DIR);
         await generateImages();
         console.log('✅ Images generated successfully!');
     } catch (error) {
