@@ -9,8 +9,9 @@
     <a class="skip-link" href="#main">Skip to content</a>
 
     <div class="monitor">
-        <div class="screen">
+        <div class="screen" data-screen>
             <div class="screen-fx" aria-hidden="true"></div>
+            <p class="no-signal" data-no-signal aria-hidden="true">NO SIGNAL</p>
 
             <article id="main" class="terminal-scroll" tabindex="-1">
                 <div class="measure">
@@ -36,11 +37,15 @@
 
         <div class="chin">
             <span class="brand-plate" aria-hidden="true">BEXEM</span>
-            <span class="model flex-1 text-center" aria-hidden="true">CRT-26</span>
-            <span class="led-wrap">
+            <span class="model flex-1 text-center" aria-hidden="true">CRT-42</span>
+            <span class="led-wrap power-static" aria-hidden="true">
+                <span class="led-label">POWER</span>
+                <span class="led is-lit"></span>
+            </span>
+            <button class="power-button" type="button" data-power aria-pressed="true" aria-label="Turn the screen off">
                 <span class="led-label" aria-hidden="true">POWER</span>
                 <span class="led is-lit" data-led aria-hidden="true"></span>
-            </span>
+            </button>
         </div>
     </div>
 

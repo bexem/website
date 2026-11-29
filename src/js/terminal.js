@@ -16,6 +16,10 @@
     var output = document.getElementById("terminal-output");
     var screen = document.getElementById("main");
     var led = document.querySelector("[data-led]");
+    var monitorScreen = document.querySelector("[data-screen]");
+    var powerButton = document.querySelector("[data-power]");
+    var noSignal = document.querySelector("[data-no-signal]");
+    var bar = document.querySelector(".terminal-bar");
     var navLinks = Array.prototype.slice.call(document.querySelectorAll('.nav-row a[href^="#"]'));
 
     var SECTIONS = ["about", "services", "projects", "contact"];
@@ -155,6 +159,38 @@
 
     window.addEventListener("hashchange", markCurrent);
     markCurrent();
+
+    function setPower(on) {
+        root.classList.toggle("screen-off", !on);
+
+        if (powerButton) {
+            powerButton.setAttribute("aria-pressed", String(on));
+            powerButton.setAttribute("aria-label", on ? "Turn the screen off" : "Turn the screen on");
+        }
+        if (noSignal) noSignal.setAttribute("aria-hidden", String(on));
+        if (screen) screen.setAttribute("aria-hidden", String(!on));
+        if (bar) bar.setAttribute("aria-hidden", String(!on));
+
+        if (!on && powerButton) powerButton.focus();
+    }
+
+    if (powerButton) {
+        powerButton.addEventListener("click", function () {
+            setPower(root.classList.contains("screen-off"));
+        });
+    }
+
+    if (monitorScreen) {
+        monitorScreen.addEventListener("click", function () {
+            if (root.classList.contains("screen-off")) setPower(true);
+        });
+    }
+
+    document.addEventListener("keydown", function (event) {
+        if (event.key === "Escape" && root.classList.contains("screen-off")) {
+            setPower(true);
+        }
+    });
 
     if (led && reduceMotion()) {
         led.classList.add("is-lit");

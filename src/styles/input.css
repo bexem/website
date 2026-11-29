@@ -57,9 +57,9 @@
   /* ---------- the case ---------- */
   .monitor {
     @apply relative flex w-full flex-col;
-    max-width: 64rem;
-    height: min(88dvh, 42rem);
-    padding: 1.25rem 1.25rem 0;
+    max-width: 70rem;
+    height: min(94dvh, 52rem);
+    padding: 1.35rem 1.35rem 0;
     border: 1px solid theme("colors.bezel.dark");
     border-radius: 26px;
     background:
@@ -106,6 +106,7 @@
     scrollbar-width: none;
     -webkit-mask-image: linear-gradient(to bottom, #000 0, #000 calc(100% - 2.25rem), transparent 100%);
     mask-image: linear-gradient(to bottom, #000 0, #000 calc(100% - 2.25rem), transparent 100%);
+    transition: opacity 240ms ease-out, transform 240ms ease-out;
   }
 
   .terminal-scroll::-webkit-scrollbar {
@@ -113,7 +114,7 @@
   }
 
   .measure {
-    @apply max-w-prose;
+    @apply max-w-[84ch];
   }
 
   /* ---------- type ---------- */
@@ -245,11 +246,28 @@
     opacity: 0.8;
   }
 
+  /* the glass is wide enough now to carry larger headings */
+  @media (min-width: 1024px) {
+    .h1 {
+      font-size: 2rem;
+    }
+
+    .h2 {
+      font-size: 1.5rem;
+    }
+
+    .body,
+    .listing h3 {
+      font-size: 1.0625rem;
+    }
+  }
+
   /* ---------- the status bar ---------- */
   .terminal-bar {
     @apply relative z-10 flex flex-col gap-1 border-t px-3 py-2 text-sm sm:flex-row sm:items-center sm:gap-4;
     border-color: rgba(77, 255, 119, 0.18);
     background: linear-gradient(180deg, rgba(3, 12, 6, 0.5), rgba(3, 12, 6, 0.92));
+    transition: opacity 240ms ease-out, transform 240ms ease-out;
   }
 
   .prompt-form {
@@ -353,6 +371,61 @@
       0 0 8px 2px rgba(255, 74, 54, 0.55);
   }
 
+  /* ---------- power ---------- */
+  .power-button {
+    @apply inline-flex min-h-[40px] items-center gap-2 rounded-sm px-2;
+    border: 0;
+    background: none;
+    cursor: pointer;
+    font-family: inherit;
+  }
+
+  .power-button:hover .led.is-lit,
+  .power-button:focus-visible .led.is-lit {
+    box-shadow:
+      0 0 0 1px rgba(0, 0, 0, 0.2) inset,
+      0 0 12px 4px rgba(255, 74, 54, 0.75);
+  }
+
+  /* without a script the LED is decoration, not a dead control */
+  [data-power] {
+    display: none;
+  }
+
+  .js-ready [data-power] {
+    display: inline-flex;
+  }
+
+  .js-ready .power-static {
+    display: none;
+  }
+
+  .no-signal {
+    @apply pointer-events-none absolute inset-0 flex items-center justify-center text-xs uppercase;
+    z-index: 15;
+    letter-spacing: 0.32em;
+    color: rgba(127, 191, 144, 0.5);
+    opacity: 0;
+    transition: opacity 320ms ease-out;
+  }
+
+  .screen-off .no-signal {
+    opacity: 1;
+  }
+
+  .screen-off .terminal-scroll,
+  .screen-off .terminal-bar {
+    opacity: 0;
+    visibility: hidden;
+    transform: scaleY(0.985);
+    transition: opacity 180ms ease-in, transform 180ms ease-in, visibility 0s linear 180ms;
+  }
+
+  .screen-off .led {
+    background: theme("colors.led.off");
+    box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.3) inset;
+  }
+
   .skip-link {
     @apply absolute left-3 top-3 z-50 rounded px-3 py-2 text-sm;
     background: theme("colors.crt.bright");
@@ -378,7 +451,10 @@
 
   .led,
   .t-link,
-  .nav-row a {
+  .nav-row a,
+  .no-signal,
+  .terminal-scroll,
+  .terminal-bar {
     transition: none;
   }
 

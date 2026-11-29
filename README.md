@@ -84,7 +84,7 @@ Asset filenames are not content-hashed, so `_headers` uses short TTLs with
 
 ## What the tests cover
 
-`npm test` runs 28 checks: every local link and asset resolves, no template
+`npm test` runs 29 checks: every local link and asset resolves, no template
 token survives, one `h1` per page, nav ids match sections, prompt commands match
 ids, no inline script/style, one real ICO with three PNG payloads, OG image
 dimensions, WCAG AA contrast for every text token, reduced-motion support, a

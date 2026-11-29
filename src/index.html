@@ -15,7 +15,7 @@
       <h1 class="h1">Emanuele Bergamini</h1>
 
       <p class="body">
-        I'm a registered nurse in Blackburn, and the rest of the time I build the machines that
+        I'm a registered nurse in England, and the rest of the time I build the machines that
         make a house work properly: websites, smart home, cameras that record to a disk in the
         cupboard, and small plastic parts for problems nobody sells an answer to.
       </p>
@@ -94,21 +94,22 @@
     <section id="projects" class="section">
       <h2 class="h2">Projects</h2>
       <p class="body">
-        Built for this house first, then kept fixing.
+        Mostly built for this house first, then kept fixing. Some of it has been superseded since,
+        which is the point.
       </p>
 
       <ul class="listing">
         <li>
-          <h3>PlexCache</h3>
+          <h3>PlexCache, and what it became</h3>
           <p class="body">
             A Python script that keeps the shows you're actually watching on fast storage and lets
-            the rest of the array sleep. It reads Plex's On Deck and each person's watchlist, moves
-            what's needed, moves it back once it's watched, and steps around anything currently
-            playing. In use here every day.
+            the rest of the array sleep. I wrote the original, it gathered 148 stars, and I archived
+            it. Someone else then rewrote and extended it as PlexCache-D — web dashboard, scheduled
+            runs, remote-user handling — and that build is what runs on my server today.
           </p>
           <p class="meta">
-            <a class="t-link" href="https://github.com/bexem/PlexCache">github.com/bexem/PlexCache</a>
-            · <a class="t-link" href="https://github.com/bexem/PlexCache/wiki">setup wiki</a>
+            archived: <a class="t-link" href="https://github.com/bexem/PlexCache">bexem/PlexCache</a>
+            · running: <a class="t-link" href="https://github.com/StudioNirin/PlexCache-D">StudioNirin/PlexCache-D</a>
           </p>
         </li>
         <li>
@@ -131,10 +132,35 @@
           </p>
         </li>
         <li>
-          <h3>Printed parts</h3>
+          <h3>litellm-free-sync</h3>
           <p class="body">
-            Brackets, enclosures, jigs and replacements. Usually something that exists in a shop but
-            not in the size that's needed, so I draw it and print it instead.
+            Keeps a LiteLLM free-model group populated and ranked by intelligence score, without
+            asking a model to decide which model is good. Runs on the server so the list never
+            quietly rots.
+          </p>
+          <p class="meta">
+            <a class="t-link" href="https://github.com/bexem/litellm-free-sync">bexem/litellm-free-sync</a>
+          </p>
+        </li>
+        <li>
+          <h3>Unraid-Script-Manager</h3>
+          <p class="body">
+            Two-way sync for Unraid user and system scripts: backups, metadata, scheduling, and an
+            SSH pool so it isn't opening a connection per file. Written because keeping the same
+            script on two machines by hand is how you lose one of them.
+          </p>
+          <p class="meta">
+            <a class="t-link" href="https://github.com/bexem/Unraid-Script-Manager">bexem/Unraid-Script-Manager</a>
+          </p>
+        </li>
+        <li>
+          <h3>lidl-calendar</h3>
+          <p class="body">
+            A subscribable calendar of Lidl GB themed offer weeks, rebuilt every Thursday. Nobody
+            needed it. A few people subscribe anyway.
+          </p>
+          <p class="meta">
+            <a class="t-link" href="https://github.com/bexem/lidl-calendar">bexem/lidl-calendar</a>
           </p>
         </li>
       </ul>
@@ -162,7 +188,7 @@
         </li>
         <li>
           <h3>Where</h3>
-          <p class="meta">Blackburn, Lancashire, England.</p>
+          <p class="meta">England, UK.</p>
         </li>
       </ul>
 
