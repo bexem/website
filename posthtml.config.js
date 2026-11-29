@@ -1,7 +1,16 @@
 const path = require('path');
 const posthtmlExtend = require('posthtml-extend');
 const posthtmlInclude = require('posthtml-include');
-const config = require('./src/config.json');
+
+// Values that come from the build itself rather than from config.json.
+// The year is read from the clock so a deploy is always current; the scheduled
+// workflow only exists to make sure a deploy happens at all.
+const config = {
+    ...require('./src/config.json'),
+    build: {
+        year: String(new Date().getFullYear())
+    }
+};
 
 // PostHTML stores text nodes as plain strings, so the matcher has to be a
 // RegExp: compare() rejects any object expression against a string node.

@@ -99,6 +99,14 @@ test("the power control is a real button, with a fallback that works without a s
     assert.match(srcTerminal, /\[data-power\]/, "the script does not bind the power button");
 });
 
+test("the copyright year is generated, not typed", () => {
+    const year = String(new Date().getFullYear());
+    assert.match(index, new RegExp(`© ${year}`), "the built page does not carry the current year");
+
+    const source = read(path.join(__dirname, "../src/index.html"));
+    assert.ok(!/©\s*\d{4}/.test(source), "src/index.html hardcodes a year again");
+});
+
 test("the markdown-ish filler never comes back", () => {
     assert.ok(!index.includes("crt-"), "old crt- class names are still referenced");
     assert.ok(!index.includes("Currently accepting new clients"));
