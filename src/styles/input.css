@@ -321,6 +321,7 @@
 
   .terminal-output p {
     @apply m-0;
+    white-space: pre-wrap;
   }
 
   /* ---------- the chin ---------- */
