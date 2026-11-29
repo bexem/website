@@ -1,0 +1,20 @@
+{
+  "site": {
+    "name": "Bexem",
+    "title": "Bexem — Emanuele Bergamini",
+    "domain": "bexem.xyz",
+    "url": "https://bexem.xyz",
+    "description": "Emanuele Bergamini is a registered nurse in Blackburn who builds websites, smart home systems, local-recording CCTV and one-off 3D printed parts.",
+    "author": "Emanuele Bergamini",
+    "locale": "en_GB",
+    "themeColor": "#06170B",
+    "accentColor": "#FFB000",
+    "email": "web@bexem.xyz",
+    "github": "https://github.com/bexem",
+    "kofi": "https://ko-fi.com/bexem"
+  },
+  "images": {
+    "og": "/images/og-image.png",
+    "ogAlt": "A CRT monitor on a dark desk, its screen showing BEXEM in green phosphor type."
+  }
+}

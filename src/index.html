@@ -1,27 +1,180 @@
 <extends src="templates/layout.html">
   <block name="content">
-    <header>
-      <p class="crt-header">>_ INITIATING SYSTEM BOOT SEQUENCE...</p>
+    <header id="top">
+      <p class="boot" aria-hidden="true">
+        <span class="boot-line">BEXEM SYSTEM 26 · PHOSPHOR P1 · 60 Hz</span>
+        <span class="boot-line">MEM ............ 640K, which is plenty</span>
+        <span class="boot-line">STORAGE ........ spinning, mostly cold</span>
+        <span class="boot-line">NETWORK ........ local first</span>
+        <span class="boot-line">CAMERAS ........ recording, in the house</span>
+        <span class="boot-line">PRINTER ........ warmed up</span>
+        <span class="boot-line">POST ........... ok</span>
+        <span class="boot-line">OPERATOR ....... one human, one cat</span>
+      </p>
+
+      <h1 class="h1">Emanuele Bergamini</h1>
+
+      <p class="body">
+        I'm a registered nurse in Blackburn, and the rest of the time I build the machines that
+        make a house work properly: websites, smart home, cameras that record to a disk in the
+        cupboard, and small plastic parts for problems nobody sells an answer to.
+      </p>
+      <p class="body">
+        Bexem is the name this work happens under. It's me, not a team.
+      </p>
     </header>
-    <section> 
-        <p class="crt-text">>_ BIOS v3.14 LOADED</p>
-        <p class="crt-text">>_ POST CHECK: CPU, RAM, GPU... OK</p>
-        <p class="crt-text">>_ INITIALIZING PRIMARY BUS... DONE</p>
-        <p class="crt-text">>_ DETECTING PERIPHERALS... KEYBOARD, MOUSE FOUND</p>
-        <p class="crt-text">>_ LOADING OS...</p>
-        <br>
-        <p class="crt-text font-bold crt-highlight">>_ WELCOME TO BEXEM LTD'S MAINFRAME</p>
-        <p class="crt-text">>_ Execute the following commands to explore our services:</p>
-        <ul class="crt-text crt-list">
-            <li><a href="about.html" class="crt-link crt-highlight">./about.me</a> - Learn about our company and team</li>
-            <li><a href="services.html" class="crt-link crt-highlight">./services.sh</a> - Explore the services offered by Bexem Ltd</li>
-            <li><a href="projects.html" class="crt-link crt-highlight">./projects.sh</a> - View our past projects</li>
-            <li><a href="contact.html" class="crt-link crt-highlight">./contact.me</a> - Get in touch with us</li>
-        </ul>
-        <br>
-        <p class="crt-text">>_ WARNING: Unauthorized access attempts will be logged.</p>
-        <br>
-        <p class="crt-text">>_ END OF LINE.</p>
+
+    <hr class="rule">
+
+    <section id="about" class="section">
+      <h2 class="h2">About</h2>
+      <p class="body">
+        The day job is nursing. I trained as a registered general nurse and worked in an emergency
+        department, which teaches you fast that the difference between something working and
+        something working when it matters is preparation.
+      </p>
+      <p class="body">
+        The technical half started as a childhood habit and never stopped. There's a server in the
+        house running the media, the automation and the cameras, a 3D printer that has paid for
+        itself in replacement parts, and a long list of things I took apart before I understood them.
+      </p>
+      <p class="body">
+        What carries across both jobs is the same: pay attention, and don't hand over something you
+        haven't tested yourself.
+      </p>
     </section>
+
+    <section id="services" class="section">
+      <h2 class="h2">What I do</h2>
+      <p class="body">
+        Small jobs, done properly, by one person. If something isn't a job I'll actually take on,
+        I'll say so rather than quote for it.
+      </p>
+
+      <ul class="listing">
+        <li>
+          <h3>Websites</h3>
+          <p class="body">
+            New builds and rescues of old ones. Static where static is enough, so pages load
+            quickly and cost almost nothing to keep alive. This site is built that way.
+          </p>
+        </li>
+        <li>
+          <h3>Smart home</h3>
+          <p class="body">
+            Home Assistant set up around how you actually live: lighting, heating, sensors and
+            automations that still work after the internet goes down.
+          </p>
+        </li>
+        <li>
+          <h3>Cameras</h3>
+          <p class="body">
+            CCTV that records locally, on your own hardware. Frigate and Reolink, viewable from a
+            phone, with the footage staying in the house instead of on someone's subscription
+            server.
+          </p>
+        </li>
+        <li>
+          <h3>3D printing and CAD</h3>
+          <p class="body">
+            Replacement parts for things that stopped being made, brackets and enclosures for
+            projects, and small runs when one copy isn't enough. If it doesn't exist, I'll model it.
+          </p>
+        </li>
+        <li>
+          <h3>Nursing</h3>
+          <p class="body">
+            Registered general nurse with emergency department experience. The job that paid for
+            the printer.
+          </p>
+        </li>
+      </ul>
+    </section>
+
+    <section id="projects" class="section">
+      <h2 class="h2">Projects</h2>
+      <p class="body">
+        Built for this house first, then kept fixing.
+      </p>
+
+      <ul class="listing">
+        <li>
+          <h3>PlexCache</h3>
+          <p class="body">
+            A Python script that keeps the shows you're actually watching on fast storage and lets
+            the rest of the array sleep. It reads Plex's On Deck and each person's watchlist, moves
+            what's needed, moves it back once it's watched, and steps around anything currently
+            playing. In use here every day.
+          </p>
+          <p class="meta">
+            <a class="t-link" href="https://github.com/bexem/PlexCache">github.com/bexem/PlexCache</a>
+            · <a class="t-link" href="https://github.com/bexem/PlexCache/wiki">setup wiki</a>
+          </p>
+        </li>
+        <li>
+          <h3>ObscureBeauty</h3>
+          <p class="body">
+            An artist's site and shop. Gallery pages that keep the images sharp and load quickly,
+            with a checkout built on Square so payments and tax are handled by people who do that
+            for a living.
+          </p>
+          <p class="meta">
+            <a class="t-link" href="https://obscurebeauty.art">obscurebeauty.art</a>
+          </p>
+        </li>
+        <li>
+          <h3>The house</h3>
+          <p class="body">
+            Home Assistant, Frigate and a set of Reolink cameras, all local-first. Lighting,
+            heating, media and recordings run on one machine, and nothing falls over when a cloud
+            account stops being free.
+          </p>
+        </li>
+        <li>
+          <h3>Printed parts</h3>
+          <p class="body">
+            Brackets, enclosures, jigs and replacements. Usually something that exists in a shop but
+            not in the size that's needed, so I draw it and print it instead.
+          </p>
+        </li>
+      </ul>
+    </section>
+
+    <section id="contact" class="section">
+      <h2 class="h2">Contact</h2>
+      <p class="body">
+        No contact form, because they only add a step. Email reaches me and I reply to it.
+      </p>
+
+      <ul class="listing">
+        <li>
+          <h3>Email</h3>
+          <p class="meta">
+            <a class="t-link" href="mailto:{{ site.email }}">{{ site.email }}</a>
+          </p>
+        </li>
+        <li>
+          <h3>Elsewhere</h3>
+          <p class="meta">
+            <a class="t-link" href="{{ site.github }}">github.com/bexem</a>
+            · <a class="t-link" href="{{ site.kofi }}">ko-fi.com/bexem</a>
+          </p>
+        </li>
+        <li>
+          <h3>Where</h3>
+          <p class="meta">Blackburn, Lancashire, England.</p>
+        </li>
+      </ul>
+
+      <p class="body">
+        If you're wondering whether I can do a thing, describe the thing. I'll tell you honestly,
+        including when the answer is no.
+      </p>
+    </section>
+
+    <p class="footer-note">
+      Static files, no tracking, no cookies. Original text and photographs, © 2026 Emanuele
+      Bergamini.
+    </p>
   </block>
 </extends>
