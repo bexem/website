@@ -31,6 +31,7 @@
         "projects ..... things I built",
         "contact ...... how to reach me",
         "whoami ....... one line",
+        "history ...... how I got here",
         "email ........ the address",
         "ls ........... section list",
         "clear ........ empty the output",
@@ -123,6 +124,22 @@
 
         if (command === "ls") {
             write(SECTIONS.join("  "));
+            return;
+        }
+
+        if (command === "history") {
+            [
+                "    1  dismantle something that still worked",
+                "    2  copy BASIC out of a magazine, by hand, on the beach",
+                "    3  type it in at home and find the typo",
+                "    4  watch my sister play neverwinter nights",
+                "    5  itis a. volta",
+                "    6  linux as a daily driver",
+                "    7  one usb stick, every pc in the shop",
+                "    8  windows xp through 7",
+                "    9  mac on the desk, unraid in the spare room",
+                "   10  still here"
+            ].forEach(write);
             return;
         }
 
