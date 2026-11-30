@@ -23,9 +23,11 @@
     var navLinks = Array.prototype.slice.call(document.querySelectorAll('.nav-row a[href^="#"]'));
 
     var SECTIONS = ["about", "services", "projects", "contact"];
+    var HOME = "top";
 
     var HELP = [
         "help ......... this list",
+        "home ......... back to the top",
         "about ........ who I am",
         "services ..... what I take on",
         "projects ..... things I built",
@@ -123,7 +125,7 @@
         }
 
         if (command === "ls") {
-            write(SECTIONS.join("  "));
+            write(["home"].concat(SECTIONS).join("  "));
             return;
         }
 
@@ -150,6 +152,11 @@
 
         if (command === "email" || command === "mail") {
             write(detail('a[href^="mailto:"]', "web@bexem.xyz"));
+            return;
+        }
+
+        if (command === "home" || command === "top" || command === "cd" || command === "cd ~") {
+            go(HOME);
             return;
         }
 
@@ -191,15 +198,28 @@
         }
 
         if (command.indexOf("rm -rf") === 0) {
-            write("rm: descending into /mnt/user ...");
-            write("rm: removing 14,382 files from /mnt/user/movies");
-            write("rm: removing /mnt/user/tvseries");
-            write("rm: removing /mnt/user/anime");
-            write("rm: removing /mnt/user/backups");
-            write("removing /etc/passwd");
-            write("removing / ...");
-            write("kernel panic - not syncing: No working init found.");
-            setPower(false);
+            var fallout = [
+                "rm: descending into /mnt/user ...",
+                "rm: removing 14,382 files from /mnt/user/movies",
+                "rm: removing /mnt/user/tvseries",
+                "rm: removing /mnt/user/anime",
+                "rm: removing /mnt/user/backups",
+                "removing /etc/passwd",
+                "removing / ...",
+                "kernel panic - not syncing: No working init found."
+            ];
+            var step = reduceMotion() ? 0 : 260;
+
+            fallout.forEach(function (line, index) {
+                window.setTimeout(function () {
+                    write(line);
+                }, index * step);
+            });
+
+            window.setTimeout(function () {
+                setPower(false);
+            }, fallout.length * step + (reduceMotion() ? 1400 : 1100));
+
             return;
         }
 
