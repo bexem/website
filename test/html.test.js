@@ -124,7 +124,9 @@ test("the easter eggs stay wired, and stay out of the core", () => {
         ["the answer", "the answer to life"],
         ["xyzzy", "nothing happens"],
         ["a cat", "one cat"],
-        ["htop", "asleep, not a process"],
+        ["htop", "deep-thought"],
+        ["hal's cameo", "idle, and lying about it"],
+        ["df", "enough-for-anyone"],
         ["exit", "there is no exit"],
         ["rm -rf", "kernel panic"],
         ["digivolve", "digivolved into PlexCache-D"]

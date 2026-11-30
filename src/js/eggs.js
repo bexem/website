@@ -104,27 +104,44 @@
         }
 
         if (command === "htop") {
-            [
-                "  PID USER     CPU%  MEM%  COMMAND",
-                " 1042 root      0.0   6.1  jellyfin",
-                " 2210 root      0.1   4.8  openarc",
-                " 1518 root      0.6   4.3  bitmagnet-postgres",
-                " 1043 root     36.2   4.3  frigate",
-                "  876 root    105.9   3.6  homeassistant",
-                " 1480 root      0.1   1.6  LiteLLM",
-                "  344 daisy     0.0   0.0  asleep, not a process"
-            ].forEach(write);
+            var processes = [
+                ["PID", "USER", "CPU%", "MEM%", "COMMAND", ""],
+                ["1", "root", "0.0", "0.1", "init", ""],
+                ["42", "root", "42.0", "4.2", "deep-thought", ""],
+                ["512", "daisy", "0.0", "0.0", "asleep", "not a process"],
+                ["1969", "root", "0.1", "1.2", "commodore-64", ""],
+                ["1987", "root", "0.4", "2.0", "simcity", ""],
+                ["1998", "root", "0.2", "1.8", "neverwinter-nights", ""],
+                ["2009", "root", "0.1", "1.4", "baldurs-gate", ""],
+                ["2042", "root", "0.0", "0.1", "hal9000", "idle, and lying about it"]
+            ];
+
+            processes.forEach(function (row) {
+                write(
+                    row[0].padStart(5) + "  " + row[1].padEnd(9) +
+                    row[2].padStart(5) + row[3].padStart(5) + "  " +
+                    row[4] + (row[5] ? "   " + row[5] : "")
+                );
+            });
             return true;
         }
 
         if (command === "df" || command === "df -h") {
-            [
-                "Filesystem      Size  Used Avail Use% Mounted on",
-                "/dev/md1p1       17T   15T  2.2T  88% /mnt/disk1",
-                "/dev/md2p1       17T  7.9T  8.6T  48% /mnt/disk2",
-                "/dev/md3p1       17T  9.8T  6.6T  60% /mnt/disk3",
-                "shfs             50T   32T   18T  65% /mnt/user"
-            ].forEach(write);
+            var filesystems = [
+                ["Filesystem", "Size", "Used", "Avail", "Use%", "Mounted on"],
+                ["/dev/md1", "42T", "41T", "1T", "98%", "/mnt/everything"],
+                ["/dev/md2", "42T", "42T", "0T", "100%", "/mnt/backups-of-the-backups"],
+                ["/dev/nvme0n1", "640K", "640K", "0K", "100%", "/mnt/enough-for-anyone"],
+                ["/dev/null", "inf", "-", "-", "-", "swallowed, not saved"]
+            ];
+
+            filesystems.forEach(function (row) {
+                write(
+                    row[0].padEnd(15) + row[1].padStart(5) +
+                    row[2].padStart(6) + row[3].padStart(6) +
+                    row[4].padStart(6) + "  " + row[5]
+                );
+            });
             return true;
         }
 
