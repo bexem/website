@@ -4,7 +4,7 @@ const fs = require("fs");
 const path = require("path");
 const { DIST, distFiles, relative, read } = require("./helpers");
 
-const EXTERNAL = new Set(["github.com", "ko-fi.com", "obscurebeauty.art", "bexem.xyz"]);
+const EXTERNAL = new Set(["github.com", "ko-fi.com", "obscurebeauty.art", "bexem.xyz", "steamcommunity.com"]);
 
 const htmlFiles = distFiles().filter(file => file.endsWith(".html"));
 

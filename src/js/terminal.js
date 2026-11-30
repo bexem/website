@@ -129,10 +129,10 @@
 
         if (command === "history") {
             [
-                "    1  dismantle something that still worked",
-                "    2  copy BASIC out of a magazine, by hand, on the beach",
+                "    1  take apart a commodore 64 to see how it worked",
+                "    2  copy BASIC out of a magazine to program its robot, by hand",
                 "    3  type it in at home and find the typo",
-                "    4  watch my sister play neverwinter nights",
+                "    4  play neverwinter nights on my sister's pc",
                 "    5  itis a. volta",
                 "    6  one usb stick, every pc in the shop, xp through 7",
                 "    7  a year of computer engineering, then my father got ill",
@@ -191,7 +191,15 @@
         }
 
         if (command.indexOf("rm -rf") === 0) {
-            write("nice try. the only thing here that gets cleared is this output.");
+            write("rm: descending into /mnt/user ...");
+            write("rm: removing 14,382 files from /mnt/user/movies");
+            write("rm: removing /mnt/user/tvseries");
+            write("rm: removing /mnt/user/anime");
+            write("rm: removing /mnt/user/backups");
+            write("removing /etc/passwd");
+            write("removing / ...");
+            write("kernel panic - not syncing: No working init found.");
+            setPower(false);
             return;
         }
 
@@ -214,6 +222,47 @@
             write("    /\\_/\\");
             write("   ( o.o )   one cat");
             write("    > ^ <");
+            return;
+        }
+
+        if (command === "htop") {
+            [
+                "  PID USER     CPU%  MEM%  COMMAND",
+                " 1042 root      0.0   6.1  jellyfin",
+                " 2210 root      0.1   4.8  openarc",
+                " 1518 root      0.6   4.3  bitmagnet-postgres",
+                " 1043 root     36.2   4.3  frigate",
+                "  876 root    105.9   3.6  homeassistant",
+                " 1480 root      0.1   1.6  LiteLLM",
+                "  344 daisy     0.0   0.0  asleep, not a process"
+            ].forEach(write);
+            return;
+        }
+
+        if (command === "df" || command === "df -h") {
+            [
+                "Filesystem      Size  Used Avail Use% Mounted on",
+                "/dev/md1p1       17T   15T  2.2T  88% /mnt/disk1",
+                "/dev/md2p1       17T  7.9T  8.6T  48% /mnt/disk2",
+                "/dev/md3p1       17T  9.8T  6.6T  60% /mnt/disk3",
+                "shfs             50T   32T   18T  65% /mnt/user"
+            ].forEach(write);
+            return;
+        }
+
+        if (command === "uname" || command === "uname -a") {
+            write("Linux bexem 7.4.1-Unraid #1 SMP PREEMPT_DYNAMIC x86_64 GNU/Linux");
+            return;
+        }
+
+        if (command === "digivolve") {
+            write("PlexCache digivolved into PlexCache-D.");
+            write("it learned web dashboard, scheduled runs and remote users.");
+            return;
+        }
+
+        if (command === "exit" || command === "logout") {
+            write("there is no exit. try hcf.");
             return;
         }
 

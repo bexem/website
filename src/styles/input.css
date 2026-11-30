@@ -139,6 +139,8 @@
   .boot-line:nth-child(6) { animation-delay: 300ms; }
   .boot-line:nth-child(7) { animation-delay: 360ms; }
   .boot-line:nth-child(8) { animation-delay: 420ms; }
+  .boot-line:nth-child(9) { animation-delay: 480ms; }
+  .boot-line:nth-child(10) { animation-delay: 540ms; }
 
   @keyframes boot-in {
     from { opacity: 0; }
