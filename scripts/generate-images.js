@@ -122,13 +122,13 @@ function socialCard() {
     <rect x="164" y="84" width="872" height="392" rx="14" fill="url(#vig)"/>
 
     <text x="212" y="188" fill="#FFB000" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="30" font-weight="700"
-          letter-spacing="6">&gt;_ BEXEM</text>
+          letter-spacing="6">&gt;_ bexem</text>
     <text x="212" y="266" fill="#B6FFCB" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="54" font-weight="700">${name}</text>
     <text x="212" y="330" fill="#4DFF77" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="23">${escapeXml(line)}</text>
     <text x="212" y="404" fill="#7FBF90" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="24">static sites, local storage, and nothing phoning home</text>
     <rect x="212" y="424" width="16" height="26" fill="#FFB000"/>
 
-    <text x="188" y="518" fill="#6F6A58" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="20" letter-spacing="8">BEXEM</text>
+    <text x="188" y="518" fill="#6F6A58" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="20" letter-spacing="8">bexem</text>
     <circle cx="985" cy="510" r="9" fill="#FF4A36"/>
     <circle cx="985" cy="510" r="16" fill="#FF4A36" opacity="0.18"/>
   </g>
