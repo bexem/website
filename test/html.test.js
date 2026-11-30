@@ -55,6 +55,14 @@ test("the nav links and the prompt commands agree with the page", () => {
     for (const command of commands) {
         assert.ok(ids.has(command), `command "${command}" targets a missing id`);
     }
+
+    // home is a nav link too, and it points at the page top rather than its own id
+    assert.ok(/command === "home"/.test(srcTerminal), "the prompt does not handle home");
+    assert.ok(ids.has("top"), "the home target #top is missing from the page");
+    assert.ok(
+        index.includes('href="#top"'),
+        "the nav has no home link, so the prompt and the nav disagree"
+    );
 });
 
 test("the document head carries the metadata a link preview needs", () => {
