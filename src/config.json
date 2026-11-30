@@ -1,7 +1,7 @@
 {
   "site": {
-    "name": "Bexem",
-    "title": "Bexem — Emanuele Bergamini",
+    "name": "bexem",
+    "title": "bexem — Emanuele Bergamini",
     "domain": "bexem.xyz",
     "url": "https://bexem.xyz",
     "description": "Italian, a registered nurse in England, who builds websites, smart home systems, local-recording CCTV and one-off 3D printed parts.",
@@ -15,6 +15,6 @@
   },
   "images": {
     "og": "/images/og-image.png",
-    "ogAlt": "A CRT monitor on a dark desk, its screen showing BEXEM in green phosphor type."
+    "ogAlt": "A CRT monitor on a dark desk, its screen showing bexem in green phosphor type."
   }
 }

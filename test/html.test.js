@@ -115,7 +115,7 @@ test("the easter eggs stay wired", () => {
         ["the answer", "the answer to life"],
         ["xyzzy", "nothing happens"],
         ["a cat", "one cat"],
-        ["history", "windows xp through 7"]
+        ["history", "xp through 7"]
     ]) {
         assert.ok(srcTerminal.includes(needle), `${what} is missing from terminal.js`);
     }

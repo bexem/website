@@ -334,7 +334,7 @@
   }
 
   .brand-plate {
-    @apply select-none text-xs font-semibold uppercase;
+    @apply select-none text-xs font-semibold;
     letter-spacing: 0.34em;
     color: #6f6a58;
     text-shadow:

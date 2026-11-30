@@ -134,10 +134,10 @@
                 "    3  type it in at home and find the typo",
                 "    4  watch my sister play neverwinter nights",
                 "    5  itis a. volta",
-                "    6  linux as a daily driver",
-                "    7  one usb stick, every pc in the shop",
-                "    8  windows xp through 7",
-                "    9  mac on the desk, unraid in the spare room",
+                "    6  one usb stick, every pc in the shop, xp through 7",
+                "    7  a year of computer engineering, then my father got ill",
+                "    8  trained as a nurse, kept fixing everyone else's computers",
+                "    9  years later: unraid in the spare room",
                 "   10  still here"
             ].forEach(write);
             return;
