@@ -1,7 +1,11 @@
 /*
- * terminal.js — the prompt.
+ * terminal.js — the prompt, the navigation and the power button.
  * Enhancement only: every section, link and heading is already in the HTML.
  * If this file fails, the site still works with the nav.
+ *
+ * The jokes live in eggs.js and register themselves through the small API at
+ * the bottom of this file, so this stays readable as the thing that runs the
+ * terminal rather than a bag of gags.
  */
 (function () {
     "use strict";
@@ -24,6 +28,7 @@
 
     var SECTIONS = ["about", "services", "projects", "contact"];
     var HOME = "top";
+    var handlers = [];
 
     var HELP = [
         "help ......... this list",
@@ -38,6 +43,19 @@
         "ls ........... section list",
         "clear ........ empty the output",
         "(a few commands are undocumented)"
+    ];
+
+    var HISTORY = [
+        "    1  take apart a commodore 64 to see how it worked",
+        "    2  copy BASIC out of a magazine to program its robot, by hand",
+        "    3  type it in at home and find the typo",
+        "    4  play neverwinter nights on my sister's pc",
+        "    5  itis a. volta",
+        "    6  one usb stick, every pc in the shop, xp through 7",
+        "    7  a year of computer engineering, then my father got ill",
+        "    8  trained as a nurse, kept fixing everyone else's computers",
+        "    9  years later: unraid in the spare room",
+        "   10  still here"
     ];
 
     function reduceMotion() {
@@ -106,6 +124,20 @@
         return href.replace(/^mailto:/, "") || fallback;
     }
 
+    function setPower(on) {
+        root.classList.toggle("screen-off", !on);
+
+        if (powerButton) {
+            powerButton.setAttribute("aria-pressed", String(on));
+            powerButton.setAttribute("aria-label", on ? "Turn the screen off" : "Turn the screen on");
+        }
+        if (noSignal) noSignal.setAttribute("aria-hidden", String(on));
+        if (screen) screen.setAttribute("aria-hidden", String(!on));
+        if (bar) bar.setAttribute("aria-hidden", String(!on));
+
+        if (!on && powerButton) powerButton.focus();
+    }
+
     function run(raw) {
         var command = raw.trim().toLowerCase();
 
@@ -129,19 +161,18 @@
             return;
         }
 
+        if (command === "home" || command === "top" || command === "cd" || command === "cd ~") {
+            go(HOME);
+            return;
+        }
+
+        if (SECTIONS.indexOf(command) !== -1) {
+            go(command);
+            return;
+        }
+
         if (command === "history") {
-            [
-                "    1  take apart a commodore 64 to see how it worked",
-                "    2  copy BASIC out of a magazine to program its robot, by hand",
-                "    3  type it in at home and find the typo",
-                "    4  play neverwinter nights on my sister's pc",
-                "    5  itis a. volta",
-                "    6  one usb stick, every pc in the shop, xp through 7",
-                "    7  a year of computer engineering, then my father got ill",
-                "    8  trained as a nurse, kept fixing everyone else's computers",
-                "    9  years later: unraid in the spare room",
-                "   10  still here"
-            ].forEach(write);
+            HISTORY.forEach(write);
             return;
         }
 
@@ -155,135 +186,8 @@
             return;
         }
 
-        if (command === "home" || command === "top" || command === "cd" || command === "cd ~") {
-            go(HOME);
-            return;
-        }
-
-        if (SECTIONS.indexOf(command) !== -1) {
-            go(command);
-            return;
-        }
-
-        if (command === "42") {
-            write("the answer to life, the universe, and everything.");
-            write("hence the monitor model.");
-            return;
-        }
-
-        if (command === "el psy kongroo" || command === "el psy congroo") {
-            write("el psy kongroo.");
-            write("world line unchanged. divergence 1.048596.");
-            return;
-        }
-
-        if (command === "hcf" || command === "halt" || command === "halt and catch fire") {
-            write("halt and catch fire.");
-            setPower(false);
-            return;
-        }
-
-        if (command === "xyzzy") {
-            write("nothing happens.");
-            return;
-        }
-
-        if (command.indexOf("sudo") === 0) {
-            if (command.indexOf("make me a sandwich") !== -1) {
-                write("ok.");
-                return;
-            }
-            write("emanuele is not in the sudoers file. this incident has been reported.");
-            return;
-        }
-
-        if (command.indexOf("rm -rf") === 0) {
-            var fallout = [
-                "rm: descending into /mnt/user ...",
-                "rm: removing 14,382 files from /mnt/user/movies",
-                "rm: removing /mnt/user/tvseries",
-                "rm: removing /mnt/user/anime",
-                "rm: removing /mnt/user/backups",
-                "removing /etc/passwd",
-                "removing / ...",
-                "kernel panic - not syncing: No working init found."
-            ];
-            var step = reduceMotion() ? 0 : 260;
-
-            fallout.forEach(function (line, index) {
-                window.setTimeout(function () {
-                    write(line);
-                }, index * step);
-            });
-
-            window.setTimeout(function () {
-                setPower(false);
-            }, fallout.length * step + (reduceMotion() ? 1400 : 1100));
-
-            return;
-        }
-
-        if (command === "uptime") {
-            write(" 02:42:00 up 42 days,  1:00,  1 user,  load average: 0.00, 0.00, 0.42");
-            return;
-        }
-
-        if (command === "ping" || command.indexOf("ping ") === 0) {
-            var host = command.replace(/^ping\s*/, "") || "bexem.xyz";
-            write("PING " + host + " (192.0.2.42): 56 data bytes");
-            write("64 bytes from 192.0.2.42: icmp_seq=0 ttl=42 time=42.0 ms");
-            write("64 bytes from 192.0.2.42: icmp_seq=1 ttl=42 time=42.0 ms");
-            write("--- " + host + " ping statistics ---");
-            write("2 packets transmitted, 2 received, 0.0% packet loss");
-            return;
-        }
-
-        if (command === "cat") {
-            write("    /\\_/\\");
-            write("   ( o.o )   one cat");
-            write("    > ^ <");
-            return;
-        }
-
-        if (command === "htop") {
-            [
-                "  PID USER     CPU%  MEM%  COMMAND",
-                " 1042 root      0.0   6.1  jellyfin",
-                " 2210 root      0.1   4.8  openarc",
-                " 1518 root      0.6   4.3  bitmagnet-postgres",
-                " 1043 root     36.2   4.3  frigate",
-                "  876 root    105.9   3.6  homeassistant",
-                " 1480 root      0.1   1.6  LiteLLM",
-                "  344 daisy     0.0   0.0  asleep, not a process"
-            ].forEach(write);
-            return;
-        }
-
-        if (command === "df" || command === "df -h") {
-            [
-                "Filesystem      Size  Used Avail Use% Mounted on",
-                "/dev/md1p1       17T   15T  2.2T  88% /mnt/disk1",
-                "/dev/md2p1       17T  7.9T  8.6T  48% /mnt/disk2",
-                "/dev/md3p1       17T  9.8T  6.6T  60% /mnt/disk3",
-                "shfs             50T   32T   18T  65% /mnt/user"
-            ].forEach(write);
-            return;
-        }
-
-        if (command === "uname" || command === "uname -a") {
-            write("Linux bexem 7.4.1-Unraid #1 SMP PREEMPT_DYNAMIC x86_64 GNU/Linux");
-            return;
-        }
-
-        if (command === "digivolve") {
-            write("PlexCache digivolved into PlexCache-D.");
-            write("it learned web dashboard, scheduled runs and remote users.");
-            return;
-        }
-
-        if (command === "exit" || command === "logout") {
-            write("there is no exit. try hcf.");
-            return;
+        for (var index = 0; index < handlers.length; index++) {
+            if (handlers[index](command) === true) return;
         }
 
         write("command not found: " + command + ". try help.");
@@ -306,20 +210,6 @@
     window.addEventListener("hashchange", markCurrent);
     markCurrent();
 
-    function setPower(on) {
-        root.classList.toggle("screen-off", !on);
-
-        if (powerButton) {
-            powerButton.setAttribute("aria-pressed", String(on));
-            powerButton.setAttribute("aria-label", on ? "Turn the screen off" : "Turn the screen on");
-        }
-        if (noSignal) noSignal.setAttribute("aria-hidden", String(on));
-        if (screen) screen.setAttribute("aria-hidden", String(!on));
-        if (bar) bar.setAttribute("aria-hidden", String(!on));
-
-        if (!on && powerButton) powerButton.focus();
-    }
-
     if (powerButton) {
         powerButton.addEventListener("click", function () {
             setPower(root.classList.contains("screen-off"));
@@ -341,4 +231,17 @@
     if (led && reduceMotion()) {
         led.classList.add("is-lit");
     }
+
+    /*
+     * The API eggs.js uses. A handler receives the command and returns true if
+     * it took it; anything else falls through to "command not found".
+     */
+    window.bexemTerminal = {
+        onCommand: function (handler) {
+            handlers.push(handler);
+        },
+        write: write,
+        setPower: setPower,
+        reduceMotion: reduceMotion
+    };
 })();
