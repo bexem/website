@@ -16,6 +16,7 @@ const FONTS = [
 
 const COPIES = [
     ["src/js/terminal.js", "js/terminal.js"],
+    ["src/js/eggs.js", "js/eggs.js"],
     ["src/_headers", "_headers"],
     ["src/_redirects", "_redirects"],
     ["src/images/crt-logo.svg", "images/favicon.svg"]

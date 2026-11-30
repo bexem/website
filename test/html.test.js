@@ -6,6 +6,7 @@ const { DIST, distFiles, relative, read, textFiles } = require("./helpers");
 const htmlFiles = distFiles().filter(file => file.endsWith(".html"));
 const index = read(path.join(DIST, "index.html"));
 const srcTerminal = read(path.join(__dirname, "../src/js/terminal.js"));
+const srcEggs = read(path.join(__dirname, "../src/js/eggs.js"));
 
 test("no template tokens survive the build", () => {
     const problems = textFiles()
@@ -115,7 +116,7 @@ test("the copyright year is generated, not typed", () => {
     assert.ok(!/©\s*\d{4}/.test(source), "src/index.html hardcodes a year again");
 });
 
-test("the easter eggs stay wired", () => {
+test("the easter eggs stay wired, and stay out of the core", () => {
     for (const [what, needle] of [
         ["sudo rejection", "sudoers file"],
         ["halt and catch fire", "halt and catch fire"],
@@ -126,11 +127,19 @@ test("the easter eggs stay wired", () => {
         ["htop", "asleep, not a process"],
         ["exit", "there is no exit"],
         ["rm -rf", "kernel panic"],
-        ["digivolve", "digivolved into PlexCache-D"],
-        ["history", "xp through 7"]
+        ["digivolve", "digivolved into PlexCache-D"]
     ]) {
-        assert.ok(srcTerminal.includes(needle), `${what} is missing from terminal.js`);
+        assert.ok(srcEggs.includes(needle), `${what} is missing from eggs.js`);
     }
+
+    // history is identity, not a joke, and help documents it, so it stays in the core
+    assert.ok(srcTerminal.includes("xp through 7"), "history is missing from terminal.js");
+
+    // the split is the point: the core runs the prompt, the jokes plug in
+    assert.ok(!srcTerminal.includes("sudoers file"), "a joke leaked back into terminal.js");
+    assert.ok(!srcTerminal.includes("kernel panic"), "a joke leaked back into terminal.js");
+    assert.ok(srcTerminal.includes("onCommand"), "terminal.js no longer exposes the egg hook");
+    assert.ok(srcEggs.includes("bexemTerminal"), "eggs.js does not use the hook");
 
     const notFound = read(path.join(DIST, "404.html"));
     assert.ok(/Don't panic/.test(notFound), "the 404 lost its towel");
